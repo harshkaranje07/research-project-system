@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Research Portal</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="sidebar">
+        <div class="logo">
+            <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Research<span class="highlight">Sys</span>
+        </div>
+        <nav>
+            <button class="nav-item active" data-view="dashboard" id="nav-dashboard">Dashboard</button>
+            <button class="nav-item" data-view="students" id="nav-students">Students</button>
+            <button class="nav-item" data-view="projects" id="nav-projects">Projects</button>
+            <button class="nav-item" data-view="student-projects" id="nav-student-projects">Project Teams</button>
+            <button class="nav-item" data-view="login" id="nav-login" style="display:none;">Faculty Login</button>
+        </nav>
+    </div>
+
+    <main class="content">
+        <header>
+            <div class="header-left">
+                <h1 id="page-title">University Research Portal</h1>
+                <p id="page-subtitle">Manage resources and track research progress</p>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="avatar" id="header-avatar">A</div>
+                    <div id="header-user-name">Admin</div>
+                </div>
+                <button id="logout-btn" class="btn btn-outline" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div id="view-dashboard" class="view-section active">
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-icon students-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Students</h3>
+                        <p class="stat-number" id="dash-student-count">...</p>
+                    </div>
+                </div>
+                <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="stat-icon projects-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Projects</h3>
+                        <p class="stat-number" id="dash-project-count">...</p>
+                    </div>
+                </div>
+                <!-- Publications Stat Card -->
+                <div class="stat-card fade-in" style="animation-delay: 0.2s;" id="stat-publications-container">
+                    <div class="stat-icon action-icon" style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.168.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Publications</h3>
+                        <p class="stat-number" id="dash-pub-count">...</p>
+                    </div>
+                </div>
+                <!-- Departments Stat Card -->
+                <div class="stat-card fade-in" style="animation-delay: 0.3s;" id="stat-departments-container">
+                    <div class="stat-icon action-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--accent);">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Departments</h3>
+                        <p class="stat-number" id="dash-dept-count">...</p>
+                    </div>
+                </div>
+                <!-- Interactive Action Card -->
+                <div class="stat-card fade-in interactive-stat" style="animation-delay: 0.4s;" onclick="document.querySelector('[data-view=students]').click()">
+                    <div class="stat-icon action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Quick Action</h3>
+                        <p class="stat-label">Enroll Student</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-graphic fade-in" style="animation-delay: 0.3s;">
+                <div class="glass-panel">
+                    <h2 id="welcome-heading">Welcome to University ResearchSys</h2>
+                    <p>Connecting academics, enabling innovation.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-login" class="view-section">
+            <div class="form-panel card fade-in" style="max-width: 400px; margin: 40px auto; text-align: center;">
+                <h2>Faculty Access</h2>
+                <p class="subtitle" style="margin-top: 8px;">Log in to manage your supervised projects</p>
+                
+                <form id="login-form">
+                    <div class="form-fields" style="text-align: left;">
+                        <div class="input-group">
+                            <label for="login-email">Registered Email</label>
+                            <input type="email" id="login-email" name="email" required placeholder="Enter professor email">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary-btn" id="login-submit-btn">Login</button>
+                    </div>
+                    <div id="login-message" class="toast-message hidden"></div>
+                </form>
+            </div>
+        </div>
+
+        <div id="view-students" class="view-section">
+            <div class="list-panel card fade-in">
+                <div class="card-header">
+                    <h2>Student Directory</h2>
+                    <div class="header-actions">
+                        <input type="text" id="search-students" class="search-input" placeholder="Search..." onkeyup="filterTable('students-table', this.value)">
+                        <button class="refresh-btn" onclick="fetchStudents()" title="Refresh">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="students-table">
+                        <thead>
+                            <tr id="students-table-head">
+                                <th>Loading...</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-container fade-in">
+                <div class="form-panel card">
+                    <div class="card-header">
+                        <h2>Enroll New Student</h2>
+                    </div>
+                    <p class="subtitle">Complete the fields below to register a new student into the system.</p>
+                    
+                    <form id="add-student-form">
+                        <div id="dynamic-form-fields" class="form-fields">
+                            <p class="loading-msg">Fetching form schema from database...</p>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn primary-btn" id="submit-student-btn" disabled>Enroll Student</button>
+                        </div>
+                        <div id="form-message" class="toast-message hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-projects" class="view-section">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2>Active Research Projects</h2>
+                    <div class="header-actions">
+                        <input type="text" id="search-projects" class="search-input" placeholder="Search..." onkeyup="filterGrid('projects-grid', 'project-card', this.value)">
+                        <button class="refresh-btn" onclick="fetchProjects()" title="Refresh">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357-2m15.357 2H15" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid-container" id="projects-grid">
+                    <p class="loading-msg">Loading projects...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-student-projects" class="view-section">
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2>Project Teams Overview <span class="badge" style="margin-left:8px;">SQL VIEW</span></h2>
+                    <div class="header-actions">
+                        <input type="text" id="search-teams" class="search-input" placeholder="Search teams..." onkeyup="fetchStudentProjects(this.value)">
+                        <button class="refresh-btn" onclick="fetchStudentProjects()" title="Refresh">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="student-projects-table" class="join-table">
+                        <thead>
+                            <tr id="student-projects-table-head">
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Project Title</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-projects-table-body">
+                            <tr><td colspan="3" class="loading-msg">Loading assignments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="form-container fade-in">
+                <div class="form-panel card">
+                    <div class="card-header">
+                        <h2>Assign Student to Project</h2>
+                        <span class="badge">TRANSACTION ENABLED</span>
+                    </div>
+                    <p class="subtitle">Securely link a student to a research project. This action updates both team records and project metrics atomically.</p>
+                    
+                    <form id="assign-project-form">
+                        <div class="form-fields">
+                            <div class="input-group">
+                                <label for="assign_student_id">Student ID</label>
+                                <input type="number" id="assign_student_id" name="student_id" required placeholder="Ex: 101">
+                            </div>
+                            <div class="input-group">
+                                <label for="assign_project_id">Project ID</label>
+                                <input type="number" id="assign_project_id" name="project_id" required placeholder="Ex: 501">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn primary-btn" id="submit-assign-btn">Assign & Update Budget</button>
+                        </div>
+                        <div id="assign-message" class="toast-message hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
